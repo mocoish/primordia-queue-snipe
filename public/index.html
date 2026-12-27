@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Primordia · World queue</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong class="brand"
+          ><span class="planet"></span>Primordia <small> / INK</small></strong
+        >
+        <button id="wallet">Connect MetaMask</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="banner">
+        <canvas id="sky" width="1040" height="440" aria-hidden="true"></canvas>
+        <div class="content">
+          <div class="eyebrow" id="network">Connecting to Ink</div>
+          <h1>World queue</h1>
+          <p id="summary">Reading the dormant worlds…</p>
+        </div>
+      </section>
+      <section class="stats" aria-label="Live metrics">
+        <div><small>One PRIM</small><strong id="price">—</strong></div>
+        <div>
+          <small>Legendary</small><strong class="t4" id="leg">—</strong>
+        </div>
+        <div><small>Mythic</small><strong class="t5" id="myth">—</strong></div>
+        <div><small>Auto-buy</small><strong id="mode">Watch only</strong></div>
+      </section>
+      <div id="notice" role="status"></div>
+      <div class="controls">
+        <div class="tabs">
+          <button aria-pressed="true" data-min="0">All worlds</button
+          ><button aria-pressed="false" data-min="3">Epic+</button
+          ><button aria-pressed="false" data-min="4">Legendary+</button>
+        </div>
+        <input
+          id="find"
+          type="search"
+          placeholder="Find world by ID"
+          aria-label="Find world by ID"
+          inputmode="numeric"
+        />
+      </div>
+      <div class="grid" id="grid">
+        <div class="row labels">
+          <span>Ahead</span><span>World</span><span>Tier</span
+          ><span class="weight">Weight</span><span></span>
+        </div>
+        <div id="rows"></div>
+      </div>
+      <nav>
+        <button id="prev">Previous</button><span id="page"></span
+        ><button id="next">Next</button>
+      </nav>
+      <footer>
+        Independent, experimental software. A failed purchase can still cost
+        gas.
+        <a
+          href="https://primordia.ink/app.html"
+          target="_blank"
+          rel="noreferrer"
+          >Primordia ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="review" aria-labelledby="title">
+      <small>INK / SINGLE PURCHASE</small>
+      <h2 id="title"></h2>
+      <p id="details"></p>
+      <p id="feedback" role="status"></p>
+      <div class="actions">
+        <button id="close">Close</button
+        ><button id="buy" class="accent" disabled>Confirm in MetaMask</button>
+      </div>
+    </dialog>
+  </body>
+</html>
